@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sip.lacoda.ai/schemas/prompt-impact.schema.json",
+  "title": "SIP prompt_impact event",
+  "description": "Emitted on every SI Guide turn after 5D classification (architecture 11-).",
+  "type": "object",
+  "required": [
+    "message_id",
+    "prompt",
+    "timestamp",
+    "source_dimensions",
+    "affected_dimensions",
+    "evaluations",
+    "hitl_required"
+  ],
+  "properties": {
+    "message_id": { "type": "string", "minLength": 1 },
+    "prompt": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "source_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["define", "design", "develop", "deploy", "dashboard"]
+      }
+    },
+    "affected_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["define", "design", "develop", "deploy", "dashboard"]
+      }
+    },
+    "evaluations": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["dimension", "score", "active"],
+        "properties": {
+          "dimension": { "type": "string" },
+          "display_name": { "type": "string" },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "reason": { "type": "string" },
+          "active": { "type": "boolean" }
+        }
+      }
+    },
+    "interdependency_note": { "type": ["string", "null"] },
+    "hitl_required": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

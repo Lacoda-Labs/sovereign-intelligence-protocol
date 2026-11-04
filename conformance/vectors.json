@@ -1,0 +1,38 @@
+{
+  "sip_version": "0.0.0-dogfood",
+  "description": "SIP conformance vectors for Lacoda SI orchestrator (DEF-SI-CAPTURE-001)",
+  "vectors": [
+    {
+      "id": "okf-turn-envelope",
+      "title": "Turn produces OKF with all five dimension evaluations",
+      "prompt": "Document the requirements for sovereign store persistence",
+      "expect": {
+        "okf_has_five_evaluations": true,
+        "okf_has_instance_id": true,
+        "okf_has_primary_focus": true,
+        "impact_evaluations_count": 5
+      }
+    },
+    {
+      "id": "hitl-no-auto-advance",
+      "title": "Cross-dim prompt requires HITL and surfaces Sentinel options",
+      "prompt": "/1d Add requirements for deploy migration while implementing the Angular studio nav",
+      "expect": {
+        "hitl_required": true,
+        "sentinel_reply_present": true,
+        "sentinel_actions_min": 1,
+        "maturity_not_auto_advanced": true
+      }
+    },
+    {
+      "id": "slash-dim-boost",
+      "title": "Explicit /2d routes to design primary and activates design weaver",
+      "prompt": "/2d refine the 5D cards and router labels",
+      "expect": {
+        "primary_includes": "design",
+        "weaver_agent_id": "design-weaver",
+        "weaver_status_in": ["working", "complete"]
+      }
+    }
+  ]
+}

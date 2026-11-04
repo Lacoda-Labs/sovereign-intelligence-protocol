@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sip.lacoda.ai/schemas/agent-profile.schema.json",
+  "title": "SIP agent profile",
+  "description": "Standing definition of an agent. See protocol/agents.md. Secrets are out of this schema.",
+  "type": "object",
+  "required": ["id", "name", "specialization", "persona", "deployment", "approval"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "description": "Routing slug." },
+    "public_id": { "type": "string", "description": "Public uid. Empty until issued." },
+    "name": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "specialization": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "persona": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Standing model instructions. Turn context is not part of this string."
+    },
+    "deployment": { "type": "string", "enum": ["sovereign", "hybrid", "frontier"] },
+    "human_gate_id": { "type": ["string", "null"] },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "model_id"],
+        "properties": {
+          "role": { "type": "string", "enum": ["default", "backup"] },
+          "model_id": { "type": "string" },
+          "when": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["slow", "unresponsive", "misconfigured", "error"]
+            }
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["mode", "auto_approve_pct", "hitl_pct"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["yolo", "hitl", "mixed"] },
+        "yolo_tasks": { "type": "array", "items": { "type": "string" } },
+        "auto_approve_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "hitl_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "rsi": {
+      "type": "object",
+      "properties": {
+        "min_improvement_points": { "type": "number", "minimum": 0 },
+        "max_rounds": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

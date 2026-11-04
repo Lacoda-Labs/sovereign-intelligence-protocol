@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sip.lacoda.ai/schemas/okf-envelope.schema.json",
+  "title": "SIP OKF Envelope (SI extensions)",
+  "description": "Open Knowledge Format core fields + Lacoda SI 5D extensions on a Guide turn.",
+  "type": "object",
+  "required": [
+    "okf_version",
+    "topics",
+    "5D_dimensions",
+    "primary_focus_dimensions",
+    "dimension_evaluation",
+    "5d_instance_id",
+    "linked_playbook"
+  ],
+  "properties": {
+    "okf_version": { "type": "string", "const": "1.0" },
+    "chat_session_name": { "type": ["string", "null"] },
+    "topics": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "5D_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["define", "design", "develop", "deploy", "dashboard", "governance"]
+      },
+      "minItems": 1
+    },
+    "primary_focus_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["define", "design", "develop", "deploy", "dashboard"]
+      },
+      "minItems": 1
+    },
+    "dimension_evaluation": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/dimension_evaluation" }
+    },
+    "5d_instance_id": { "type": "string", "minLength": 1 },
+    "linked_playbook": { "type": "string", "minLength": 1 },
+    "linked_workflow": { "type": ["string", "null"] },
+    "artifact_refs": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "governance_events": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "dimension_evaluation": {
+      "type": "object",
+      "required": ["dimension", "display_name", "score", "reason", "active"],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": ["define", "design", "develop", "deploy", "dashboard"]
+        },
+        "display_name": { "type": "string" },
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "reason": { "type": "string" },
+        "active": { "type": "boolean" }
+      }
+    }
+  },
+  "additionalProperties": true
+}
