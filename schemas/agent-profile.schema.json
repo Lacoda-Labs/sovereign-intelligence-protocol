@@ -51,7 +51,47 @@
       "type": "object",
       "properties": {
         "min_improvement_points": { "type": "number", "minimum": 0 },
-        "max_rounds": { "type": "integer", "minimum": 1 }
+        "max_rounds": { "type": "integer", "minimum": 1 },
+        "context_loop": {
+          "type": "object",
+          "description": "Optional Loop 1 caps. Context-pack gain under min_improvement_points, or max_rounds, stops context assembly.",
+          "properties": {
+            "min_improvement_points": { "type": "number", "minimum": 0 },
+            "max_rounds": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "response_loop": {
+          "type": "object",
+          "description": "Optional Loop 2 caps. Heavy-mode response loop across at least two models.",
+          "properties": {
+            "min_parallel_models": { "type": "integer", "minimum": 2 },
+            "min_improvement_points": { "type": "number", "minimum": 0 },
+            "max_rounds": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "prompt_budget": {
+          "type": "object",
+          "description": "Optional per-prompt cost backstop. Token cap, dollar cap, or both.",
+          "properties": {
+            "max_tokens": { "type": "integer", "minimum": 1 },
+            "max_usd": { "type": "number", "minimum": 0 }
+          }
+        },
+        "gating": {
+          "type": "object",
+          "description": "Optional prompt-nature classifier. Default path is fast. Loop triggers name prompt classes that warrant the recursive loops.",
+          "properties": {
+            "default_path": {
+              "type": "string",
+              "enum": ["fast", "loop"],
+              "default": "fast"
+            },
+            "loop_triggers": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
       }
     }
   }
