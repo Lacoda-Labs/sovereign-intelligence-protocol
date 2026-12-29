@@ -51,6 +51,20 @@ The recursive-improvement rule above is the standing loop: route to every applic
 
 **Self-rating and routing.** The agent MUST self-rate response quality across models. User input is optional. The next context window SHOULD be routed to the most relevant model, and the loop is recursively self-improving. The loop MAY span providers, subject to tenant BYOK, credentials, and policy applicability. The stack SHOULD learn, per tenant and over time, which model fits which context type. Learned ratings MUST stay within the tenant. A change to a profile's default or backups MUST still go through a Model Agent recommendation and Governance acceptance. The user-visible reply MUST still be one signed output of the profile that owns the turn. Guard and WEE apply to that reply.
 
+### UX note: communicating loop activity (open design question)
+
+**NON-NORMATIVE.** This subsection is an open design question. It needs further exploration. It states the problem and candidate directions. It does not prescribe a solution.
+
+**Problem.** When Loop 1 context-building recursion or Loop 2 heavy-mode refinement is running, the user in the SI Studio chat window needs to know that the work is underway, without cluttering the minimal drill-down UX. The indicator needs to convey three things: that enhanced processing is active, as distinct from a normal fast answer; roughly how far along the work is; and an option to cancel or downgrade to fast mode mid-flight. The treatment stays minimal and drill-down friendly. It uses no modal dialogs and no blocking overlays.
+
+**Candidate directions.** These are directions to explore.
+
+- **(a) Persistent subtle status glyph near the composer.** For example, a small pulsing or animated mark the user learns to recognize. Trade-off: the mark stays out of the transcript and is easy to miss, and it carries little progress detail unless the user already knows it.
+- **(b) Inline progress chip.** A chip showing loop count or improvement delta. Trade-off: progress is visible on the turn, and the chip adds a standing element to a minimal chat surface.
+- **(c) Collapsible thinking trace.** A trace the user can expand. Trade-off: drill-down is available on demand, and the control remains even when unused, while an expanded trace can crowd the reply.
+
+**Protocol hook.** So any client can render loop activity, the loops SHOULD emit progress events that carry loop phase, round, improvement delta, and budget used, and SHOULD accept a cancel or downgrade-to-fast signal. This note does not define a new event schema. `events/prompt_impact.md` records 5D classification of the prompt after the turn is classified; its schema allows additional properties, and it is not a mid-flight progress stream. `events/governance_event.md` records governed decisions. Neither event, as currently specified, is a fit for loop-activity progress.
+
 > **Implementation status (2026-12-28).** None of this two-loop design runs yet, including the prompt-nature classifier that would gate the loops. Live turns still use one bound model per agent: the orchestrator fetches a single inference binding. The Studio Agents page figures are illustrative seed data until metering is connected.
 
 ## Approval and the human gate
